@@ -132,3 +132,7 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 ## Çanta görselleri
 - `urun_*.webp`: oyunun kendi 3B modellerinden çekildi (`yemler3b.js`), gerçek bir markanın ürünü ya da fotoğrafı değildir.
 - `sardalya.glb`: "Sardina pilchardus 2011.jpg" (Wikimedia Commons). Site sınır koyduğu için sahip ve lisans sayfası okunamadı; yayına çıkmadan önce kontrol edilecek.
+
+## Tanıtım videosunun sesi (`tanitim/ses3.py`), hepsi Freesound, CC0
+- Müzik: "Epic Heroic Soundtrack - Above The Sky", MusicByMisterbates, https://freesound.org/s/716385/ (sahibi adının yazılmasını rica ediyor: video açıklamasına ekle)
+- Kalama 507099 ve 563556, balık sıçraması 507091, 507092, balık suya dönüşü 507093, 507094, misina kopuşu 529665 (paulprit); sarma 347840 (fennelliott); savurma 725426 (mwchristian95); kurşunun suya düşüşü 853278 (el_boss); derin vuruş 825864 (Alliare); iskele suyu 151747 (Eakoontz); sayfa 511402 (KikeVilaplana); kalem 546367 (PanosA)
