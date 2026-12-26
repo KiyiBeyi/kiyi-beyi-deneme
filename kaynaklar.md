@@ -131,3 +131,4 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 
 ## Çanta görselleri
 - `urun_*.webp`: oyunun kendi 3B modellerinden çekildi (`yemler3b.js`), gerçek bir markanın ürünü ya da fotoğrafı değildir.
+- `sardalya.glb`: "Sardina pilchardus 2011.jpg" (Wikimedia Commons). Site sınır koyduğu için sahip ve lisans sayfası okunamadı; yayına çıkmadan önce kontrol edilecek.
