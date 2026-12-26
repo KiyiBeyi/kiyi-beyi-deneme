@@ -128,3 +128,6 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 
 ## Üsküdar Deniz Taksisi
 - `panou_*, goku_*, isiku_*, uark_*, uvap, utak, uisk, uzem_*, ubaba, urulo`: kullanıcının 26 Aralık 2026'da kendi çektiği fotoğraflardan (`uskudar_kis.py`, `uskudar_kes.py`, `uskudar_doku.py`). Asıl fotoğraflar depoda değil. Vapurun adı ve kamyondaki marka bulanıklaştırıldı; vapurun turuncu şeridi ve arkadaki küçük tabelalar satıştan önce yeniden bakılmalı.
+
+## Çanta görselleri
+- `urun_*.webp`: oyunun kendi 3B modellerinden çekildi (`yemler3b.js`), gerçek bir markanın ürünü ya da fotoğrafı değildir.
