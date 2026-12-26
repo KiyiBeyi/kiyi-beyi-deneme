@@ -11,6 +11,7 @@ export function cevre(ac){const D={},bus=ac.createGain(),C=[];bus.gain.value=0;b
  function yatak(ad,liste,sev){const y=YT[ad]||={torba:[],bit:0,yuk:0,sirada:null,g:null,calan:[]},z=ac.currentTime,an=liste.join();if(y.an!==an){y.an=an;y.torba=[];y.sirada=null;if(y.g)y.bit=Math.min(y.bit,z+4)}
   if(!y.sirada&&!y.yuk&&(!y.g||y.bit-z<14)&&z>(y.son||0)){if(!y.torba.length){y.torba=[...liste].sort(()=>Math.random()-.5);if(y.torba.length>1&&y.torba.at(-1)===y.once)y.torba.reverse()}const p=y.torba.pop();y.yuk=1;fetch("y_"+p+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{y.yuk=0;if(liste.join()===y.an){y.sirada=b;y.once=p}}).catch(()=>{y.yuk=0;y.son=ac.currentTime+5})}
   if(y.sirada&&(!y.g||y.bit-z<=4)){const s=ac.createBufferSource(),g=ac.createGain(),e=y.g;s.buffer=y.sirada;y.sirada=null;g.gain.value=0;s.connect(g).connect(bus);const bas=y.g?0:R(0,Math.max(0,s.buffer.duration-20));s.start(0,bas);y.g=g;y.bit=z+s.buffer.duration-bas;y.calan.push(y.once);s.onended=()=>g.disconnect();if(e){e.gain.cancelScheduledValues(z);e.gain.setTargetAtTime(0,z,1.1)}}
+  if(y.g&&/^m/.test(y.calan.at(-1)))sev*=.5; /* martılı kayıtlar yüksek geliyordu */
   if(y.g)y.g.gain.setTargetAtTime(y.bit-z<.6?0:sev,z,y.bit-z<.6?.15:1.2)}
  al("sokak").catch(()=>{});al("kedi").catch(()=>{});al("kopru").catch(()=>{});al("ben").catch(()=>{});
  // yer: ()=>[x,z]; mesafe 6 metrede ses kendi şiddetinde
@@ -23,7 +24,7 @@ export function cevre(ac){const D={},bus=ac.createGain(),C=[];bus.gain.value=0;b
   bus.gain.setTargetAtTime(!o.sesli?0:o.sus?.4:o.kac?.55:1.2,z,o.kac?.12:.6);
   if(o.sesli){yatak("insan",gece?GI:PZ,gece?.22:kiyi?.32:.26);yatak("kiyi",gece?GS:SH,kiyi?.27:.15)}
   if(!o.sus&&o.sesli&&D.sokak){for(const k in Z)Z[k]-=dt;const konus=C.some(c=>/^(misir|balon|sohbet|dost)/.test(c.ad));
-   if(Z.marti<0){Z.marti=gece?R(25,60):R(11,30);const x=R(-26,26),zz=R(-26,-6),d=R(-2.5,2.5);cal(sec("marti",4),t=>[x+d*t,zz],.55)}
+   if(Z.marti<0){Z.marti=gece?R(25,60):R(11,30);const x=R(-26,26),zz=R(-26,-6),d=R(-2.5,2.5);cal(sec("marti",4),t=>[x+d*t,zz],.26)}
    if(Z.korna<0){Z.korna=R(16,50);const x=R(-45,45),y=kiyi?R(26,44):R(9,14),d=R(-6,6);cal(sec("korna",3),t=>[x+d*t,y],kiyi?1.25:.7)}
    if(!konus){if(o.mera=="eminonu"&&Z.misir<0){Z.misir=gece?R(24,45):R(13,26);cal(sec("misir",3),()=>[SATICI.misir.x,SATICI.misir.z],.95)}
     else if(o.mera=="eminonu"&&Z.balon<0){Z.balon=gece?R(35,60):R(18,34);cal(sec("balon",3),()=>[B.x,B.z],.95)}
