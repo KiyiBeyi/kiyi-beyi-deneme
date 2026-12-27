@@ -4,14 +4,14 @@ let dbP;const yerel=()=>dbP||=new Promise((o,x)=>{const r=indexedDB.open("balikc
 const is=async(m,f)=>{const d=await yerel();return new Promise((o,x)=>{const s=d.transaction("foto",m).objectStore("foto"),r=f(s);r.onsuccess=()=>o(r.result);r.onerror=()=>x(r.error)})};
 let hP;const hesap=()=>hP||=(async()=>{try{if(!window.claude?.use)return null;const[db,as,u]=await Promise.all(["db","assets","user"].map(n=>zaman(window.claude.use(n),12000)));if(!db||!u)return null;const id=await u.id();return id?{db,as,kol:"data/users/"+id}:null}catch(e){return null}})();hesap();
 /** f: {blob, zaman, yer, konum, hava, balik:[...]}; dönen: "hesap" | "cihaz" */
-export async function fotoEkle(f){const id="f"+Date.now().toString(36);let nerede="";try{await is("readwrite",s=>s.put({id,...f}));nerede="cihaz"}catch(e){}
- const h=await hesap();if(h?.as)try{const a=await h.as.upload(f.blob);const{blob,...m}=f;await h.db.doc(h.kol+"/"+id).set({tip:"foto",varlik:a.id,...m});nerede="hesap"}catch(e){}if(!nerede)throw Error("kayıt yok");return nerede}
-export async function fotolar(){const m=new Map();try{for(const f of await is("readonly",s=>s.getAll()))m.set(f.id,{...f,url:URL.createObjectURL(f.blob)})}catch(e){}
- const h=await zaman(hesap(),6000);if(h)try{const q=await zaman(h.db.collection(h.kol).where("tip","==","foto").get(),8000);for(const d of q?.docs||[]){const v=d.data();m.has(d.id)?m.get(d.id).hesapta=v.varlik:m.set(d.id,{id:d.id,...v,hesapta:v.varlik,url:"/_blob/"+v.varlik})}}catch(e){}return[...m.values()].sort((a,b)=>b.zaman-a.zaman)}
-export async function fotoSil(f){try{await is("readwrite",s=>s.delete(f.id))}catch(e){}if(f.hesapta){const h=await hesap();if(h){await h.db.doc(h.kol+"/"+f.id).delete();if(h.as)try{await h.as.delete(f.hesapta)}catch(e){}}}}
+export async function fotoEkle(f){const id="f"+Date.now().toString(36);let nerede="";try{await is("readwrite",s=>s.put({id,...f}));nerede="cihaz"}catch(e){HATA("Galeri",e,1)}
+ const h=await hesap();if(h?.as)try{const a=await h.as.upload(f.blob);const{blob,...m}=f;await h.db.doc(h.kol+"/"+id).set({tip:"foto",varlik:a.id,...m});nerede="hesap"}catch(e){HATA("Galeri",e,1)}if(!nerede)throw Error("kayıt yok");return nerede}
+export async function fotolar(){const m=new Map();try{for(const f of await is("readonly",s=>s.getAll()))m.set(f.id,{...f,url:URL.createObjectURL(f.blob)})}catch(e){HATA("Galeri",e,1)}
+ const h=await zaman(hesap(),6000);if(h)try{const q=await zaman(h.db.collection(h.kol).where("tip","==","foto").get(),8000);for(const d of q?.docs||[]){const v=d.data();m.has(d.id)?m.get(d.id).hesapta=v.varlik:m.set(d.id,{id:d.id,...v,hesapta:v.varlik,url:"/_blob/"+v.varlik})}}catch(e){HATA("Galeri",e,1)}return[...m.values()].sort((a,b)=>b.zaman-a.zaman)}
+export async function fotoSil(f){try{await is("readwrite",s=>s.delete(f.id))}catch(e){HATA("Galeri",e,1)}if(f.hesapta){const h=await hesap();if(h){await h.db.doc(h.kol+"/"+f.id).delete();if(h.as)try{await h.as.delete(f.hesapta)}catch(e){HATA("Galeri",e,1)}}}}
 /** İlerlemeyi hesapla eşitler. al(): yerel kayıt; ver(k): hesaptaki kayıt geldi */
-let kT,sonK="";export async function kayitCek(ver){const h=await hesap();if(!h)return;try{const s=await zaman(h.db.doc(h.kol+"/ilerleme").get(),8000);if(s?.exists)ver(s.data().kayit)}catch(e){}}
-export function kayitGonder(k){clearTimeout(kT);kT=setTimeout(async()=>{const h=await hesap(),j=JSON.stringify(k);if(!h||j==sonK)return;try{await h.db.doc(h.kol+"/ilerleme").set({tip:"kayit",kayit:JSON.parse(j)});sonK=j}catch(e){}},2500)}
+let kT,sonK="";export async function kayitCek(ver){const h=await hesap();if(!h)return;try{const s=await zaman(h.db.doc(h.kol+"/ilerleme").get(),8000);if(s?.exists)ver(s.data().kayit)}catch(e){HATA("Galeri",e,1)}}
+export function kayitGonder(k){clearTimeout(kT);kT=setTimeout(async()=>{const h=await hesap(),j=JSON.stringify(k);if(!h||j==sonK)return;try{await h.db.doc(h.kol+"/ilerleme").set({tip:"kayit",kayit:JSON.parse(j)});sonK=j}catch(e){HATA("Galeri",e,1)}},2500)}
 export const tarih=z=>new Date(z).toLocaleString(document.documentElement.lang=="en"?"en-GB":"tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
 export const konumYaz=([a,b])=>a.toFixed(4).replace(".",",")+"° K, "+b.toFixed(4).replace(".",",")+"° D";
 const ka=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");

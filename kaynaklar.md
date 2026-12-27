@@ -140,3 +140,7 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 ## Yağmur ve Üsküdar kışı
 - `y_r0.mp3`: Freesound 454143 (kyles), `y_r1.mp3`: Freesound 350628 (Cinemabursts), ikisi de CC0.
 - `uzem_*`, `ubaba.jpg`: kullanıcının Üsküdar fotoğrafındaki taşlardan (`blender/foto_fon/uskudar_zemin.py`). `su_k.webp`: hesapla üretildi (`su_kis.py`).
+
+## Fujin
+- `urun_f-*.webp`, `doku_f-*.webp`, `marka_fujin.webp`: ürün fotoğrafları ve logo kullanıcıdan. Marka oyunun sahibine ait (kendi beyanı, 2026-12-27); herkese açık sürümde kullanılır.
+- Açıktaki gemiler, yağmurluk ve montlar: kendi modellerimiz (`gemiler.js`, `blender/giyim.py`).
