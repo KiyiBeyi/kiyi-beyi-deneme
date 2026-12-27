@@ -22,7 +22,7 @@ export function cevre(ac){const D={},bus=ac.createGain(),C=[];bus.gain.value=0;b
   // baloncu gezer, arada durur
   if(B.bek>0)B.bek-=dt;else{B.x+=B.yon*B.hiz*dt;if(Math.random()<dt*.04)B.bek=R(4,9);if(Math.abs(B.x)>25)B.yon=-Math.sign(B.x)}
   bus.gain.setTargetAtTime(!o.sesli?0:o.sus?.4:o.kac?.55:1.2,z,o.kac?.12:.6);
-  if(o.sesli){yatak("insan",gece?GI:PZ,gece?.22:kiyi?.32:.26);yatak("kiyi",gece?GS:SH,kiyi?.27:.15)}
+  if(o.sesli){yatak("insan",gece?GI:PZ,gece?.22:kiyi?.32:.26);yatak("kiyi",gece?GS:SH,kiyi?.27:.15);if(o.yag>.01||YT.yagmur)yatak("yagmur",["r0","r1"],(o.yag||0)*.55)}
   if(!o.sus&&o.sesli&&D.sokak){for(const k in Z)Z[k]-=dt;const konus=C.some(c=>/^(misir|balon|sohbet|dost)/.test(c.ad));
    if(Z.marti<0){Z.marti=gece?R(25,60):R(11,30);const x=R(-26,26),zz=R(-26,-6),d=R(-2.5,2.5);cal(sec("marti",4),t=>[x+d*t,zz],.26)}
    if(Z.korna<0){Z.korna=R(16,50);const x=R(-45,45),y=kiyi?R(26,44):R(9,14),d=R(-6,6);cal(sec("korna",3),t=>[x+d*t,y],kiyi?1.25:.7)}
