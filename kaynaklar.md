@@ -42,7 +42,7 @@ Köprünün batısındaki Haliç (`halic_*.webp`): Eminönü meydanı panoramas�
 
 | Ses | Kaynak | Kaydeden | Lisans |
 |---|---|---|---|
-| Kalama (`kalama.wav`) | https://freesound.org/s/507099/ | paulprit | CC0 |
+| Kalama (`kalama.wav`), kayıttaki tıklardan dizildi | https://freesound.org/s/725424/ | mwchristian95 | CC0 |
 | Küçük balıkta kalama (`kalama_k.wav`), kayıttaki tıklardan dizildi | https://freesound.org/s/725424/ | mwchristian95 | CC0 |
 | Makara sarma (`sarma.wav`) | https://freesound.org/s/408252/ | 170129 | CC0 |
 | Yürüyüp konuşanlar, İstanbul (`y_i0`) | https://freesound.org/s/410342/ | mertkarax | CC0 |
@@ -84,6 +84,7 @@ Galataport cephesi ve üç cruise gemisi (`gport_*, gemi1..3_*.webp`) kullanıc�
 
 - `g_*.webp`: Microsoft Rocketbox "Delivery_Male_01" kumaş dokusundan (MIT) `giysi.py` ile üretildi; şapka çizimdir.
 - `ben.mp3`: balıkçının kendi kendine konuşması ve komşunun lafları, vidIQ seslendirme (yapay ses).
+- `laf.mp3`: sohbetin kalan 38 cümlesi, vidIQ seslendirme (yapay ses), yankısı temizlendi.
 
 ## Karaköy kordonu (`karakoy.py`, `kordon.js`)
 
@@ -97,7 +98,7 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 
 ## Giriş ekranı ve simge (`giris.py`, `giris.js`, `uygulama/simge.py`)
 
-- `giris.jpg`, `giris_o.webp`, `giris_v.webp`, `giris_m.png` ve simge: kullanıcının GPT ile ürettiği görselden (yapay). Simgedeki lüfer oyundaki modeldir.
+- `giris.jpg` ve simge: kullanıcının GPT ile ürettiği görselden (yapay). Simgedeki lüfer oyundaki modeldir.
 - El yazısı: Caveat, SIL Open Font License.
 - `logo.webp`: kullanıcının kendi hazırlayıp gönderdiği altın logo. Eski çizim `uygulama/logo/logo.py` artık kullanılmıyor.
 - `vapur*.webp`: üzerindeki gerçek ad, hat yazısı ve işletme amblemi silindi (`adsil.py`).
@@ -144,3 +145,12 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 ## Fujin
 - `urun_f-*.webp`, `doku_f-*.webp`, `marka_fujin.webp`: ürün fotoğrafları ve logo kullanıcıdan. Marka oyunun sahibine ait (kendi beyanı, 2026-12-27); herkese açık sürümde kullanılır.
 - Açıktaki gemiler, yağmurluk ve montlar: kendi modellerimiz (`gemiler.js`, `blender/giyim.py`).
+
+## Logo
+- Uygulama simgesi: çizim kullanıcıdan (`blender/shorefisher/kaynak_cizim.png`), kullanım hakkı yayından önce doğrulanacak.
+- `logo.webp`: açılış yazısı, `blender/shorefisher/altin_yazi.py`. Yazı tipi Yesteryear (Google Fonts, SIL OFL).
+- `acilis.mp4`, `acilis_ilk.jpg`: açılış filmi, `oyun/acilis` içinde üretildi; lüfer kullanıcının verdiği resimden kesildi.
+
+## Karaköy gecesi
+- `kgece.webp`: kullanıcının 28 Aralık 2026'da kendi çektiği üç gece panoramasından (`blender/karakoy_gece.py`). Asıl fotoğraflar depoda yok. Marka tabelaları silinip uydurma adlar yazıldı, polis araçları ve yakındaki insanlar çıkarıldı. İskelenin yeri ve yönü, lambalar, banklar ve sarı şerit de bu fotoğraflardan.
+- Sabah ve akşam cephesi hâlâ eski fotoğraflardan; aynı yerin gündüz panoraması gelince değişecek.
