@@ -150,7 +150,7 @@ export function harita(el,{basla,onHazir,sayfa}){
  birlesti=()=>{if(acik&&s.duzey==2)git(2,s.yakin?s.mera:undefined)};
  el.querySelectorAll("#hy button").forEach(b=>b.onclick=()=>git(+b.dataset.d));new ResizeObserver(()=>{if(acik){an++;g=hedefG();ciz()}}).observe(el);
  if(kayit.secim.mera)git(2,kayit.secim.mera);else git(2);g=hedefG();ciz();
- let hz9=0;const hazirla=m=>{clearTimeout(hz9);hz9=setTimeout(()=>{if(acik&&!bekle&&hazir)onHazir?.({mera:m,mevsim:MERA[m].kis?3:s.mevsim,ruz:gunRuzgar(),saat:s.saat,stil:kayit.secim?.mera==m?kayit.secim.stil:undefined})},900)};
+ let hz9=0;const hazirla=m=>{clearTimeout(hz9);hz9=setTimeout(()=>{/* tezgâh sayfasındayken Karaköy gecesi hazırlanır; öteki sayfalarda (çanta, rehber) bellek boşuna doldurulmaz */const tzg=m=="tezgah";if(tzg!=(MNU.ad=="tezgah")||!tzg&&MNU.sec>1)return;if(acik&&!bekle&&hazir)onHazir?.(tzg?{mera:"karakoy",mevsim:kayit.secim?.mevsim??2,ruz:"sakin",saat:2,stil:"atcek",tzg:1}:{mera:m,mevsim:MERA[m].kis?3:s.mevsim,ruz:gunRuzgar(),saat:s.saat,stil:kayit.secim?.mera==m?kayit.secim.stil:undefined})},900)};
  // ana menü haritanın üstünde durur; "Haritada gör" deyince kalkar
  const KP9={canta:1,rehber:1,profil:1,ayar:1,tezgah:1},MNU=menu(el,{hazirla,s,MERA,MEVSIM,TUR,kayit,KILIT,mk,kos,acikMi,turler,gunRuzgar,karsiHiz,dugme,kapa:()=>sayfa(null),sayfa:k=>{if(!hazir&&KP9[k]&&k!="ayar"){soz("Bir saniye, oyun hazırlanıyor.");return false}sayfa(k,{mn:1});return true},basla:i=>{git(2,i);pn.querySelector(".git")?.click()},haritaya:i=>{MNU.goster(false);git(2,i)}});
  {const b=document.createElement("button");b.id="hgr";b.textContent="‹ Menü";b.onclick=()=>MNU.goster(true,1);q("#ha").replaceWith(b)}MNU.goster(true);
