@@ -6,12 +6,13 @@ export const SESIZIN=1; // 0: simitçi ve makine kayıtları yüklenmez (yayin.s
 const KOP=/^(cig|cay|oo|soru|dost|tur)/;
 export const SATICI={misir:{x:-9.5,z:9},balon:{x:-20,z:7.2,yon:1,bek:0,hiz:.62}};
 export function cevre(ac){const D={},bus=ac.createGain(),C=[];bus.gain.value=0;bus.connect(ac.destination);let hazir=0,son={};
- const al=a=>fetch(a+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{D[a]=b;hazir++});
+ // iPhone uygulaması ses dosyalarını durum kodu olmadan verir (status 0, ok false): r.ok sorulmaz, yoksa bütün mp3'ler susar
+ const al=a=>fetch(a+".mp3").then(r=>{if(r.status>=400)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{D[a]=b;hazir++});
  // Arka plan: uzun gerçek kayıtların parçaları (y_*.mp3, toplam 14 dakika). Torba karışık boşalır, biri bitmeden ötekine 4 saniyede geçilir; bellekte en çok iki parça durur.
  /* her meranın kendi kayıtları, geçenlerin kendi sözleri: aynı ses iki merada duyulmaz */const MS={eminonu:{i:["p0","p1","p2"],k:["b0","b1","k0"],s:["sohbet0"]},karakoy:{i:["p3"],k:["b2","k1","m0"],s:["sohbet1"]},uskudar:{i:["i0"],k:["b3","b4","m1"],s:["sohbet2","sohbet3"]},kopru:{i:["p4"],k:["k2","b5"],s:[]}};
  const dizi=(h,n)=>Array.from({length:n},(_,i)=>h+i),PZ=["i0",...dizi("p",5)],SH=[...dizi("k",3),...dizi("b",6),...dizi("m",2)],GI=["i0","b0","b1","b2"],GS=["k0","k1","k2","b3","b4","b5"],YT={};
  function yatak(ad,liste,sev){const y=YT[ad]||={torba:[],bit:0,yuk:0,sirada:null,g:null,calan:[]},z=ac.currentTime,an=liste.join();if(y.an!==an){y.an=an;y.torba=[];y.sirada=null;if(y.g)y.bit=Math.min(y.bit,z+4)}
-  if(!y.sirada&&!y.yuk&&(!y.g||y.bit-z<14)&&z>(y.son||0)){if(!y.torba.length){y.torba=[...liste].sort(()=>Math.random()-.5);if(y.torba.length>1&&y.torba.at(-1)===y.once)y.torba.reverse()}const p=y.torba.pop();y.yuk=1;fetch("y_"+p+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{y.yuk=0;if(liste.join()===y.an){y.sirada=b;y.once=p}}).catch(e=>{HATA("Çevre sesi: "+p,e);y.yuk=0;y.son=ac.currentTime+5})}
+  if(!y.sirada&&!y.yuk&&(!y.g||y.bit-z<14)&&z>(y.son||0)){if(!y.torba.length){y.torba=[...liste].sort(()=>Math.random()-.5);if(y.torba.length>1&&y.torba.at(-1)===y.once)y.torba.reverse()}const p=y.torba.pop();y.yuk=1;fetch("y_"+p+".mp3").then(r=>{if(r.status>=400)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).then(b=>{y.yuk=0;if(liste.join()===y.an){y.sirada=b;y.once=p}}).catch(e=>{HATA("Çevre sesi: "+p,e);y.yuk=0;y.son=ac.currentTime+5})}
   if(y.sirada&&(!y.g||y.bit-z<=4)){const s=ac.createBufferSource(),g=ac.createGain(),e=y.g;s.buffer=y.sirada;y.sirada=null;g.gain.value=0;s.connect(g).connect(bus);const bas=y.g?0:R(0,Math.max(0,s.buffer.duration-20));s.start(0,bas);y.g=g;y.bit=z+s.buffer.duration-bas;y.calan.push(y.once);s.onended=()=>g.disconnect();if(e){e.gain.cancelScheduledValues(z);e.gain.setTargetAtTime(0,z,1.1)}}
   if(y.g&&/^m/.test(y.calan.at(-1)))sev*=.5; /* martılı kayıtlar yüksek geliyordu */
   if(y.g)y.g.gain.setTargetAtTime(y.bit-z<.6?0:sev,z,y.bit-z<.6?.15:1.2)}

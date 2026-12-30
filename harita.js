@@ -88,7 +88,7 @@ export const gunRuzgar=(z=new Date())=>{let h=z.getFullYear()*372+z.getMonth()*3
 
 const my=la=>-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))*180/Math.PI,NS="http://www.w3.org/2000/svg";
 const KILIT='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v7H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';
-export function harita(el,{basla,sayfa}){
+export function harita(el,{basla,onHazir,sayfa}){
  const s={duzey:0,mera:null,mevsim:2,saat:0,...kayit.secim,duzey:0};let acik=true,hazir=false,bekle=false,okur=false,g=[15,-26,330],hd=null,an=0;
  el.innerHTML=`<svg id="hs" aria-label="Harita"><defs><pattern id="iz" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 0V30" stroke="#5f93a6" stroke-width=".04"/></pattern></defs><g id="hd"></g><g id="hb"></g><g id="hi"></g><g id="hk" style="display:none"></g></svg><div id="hm"></div>
  <nav id="hy" aria-label="Harita düzeyi"><button data-d="0">Dünya</button><button data-d="1">Türkiye</button><button data-d="2">İstanbul</button></nav><div id="hz"><button data-z=".6" aria-label="Yakınlaş">+</button><button data-z="1.667" aria-label="Uzaklaş">−</button></div><button class="dilt" id="hdil"></button><div id="ha"><button data-s="canta">Takım ve dükkân</button><button data-s="profil">Profilim</button><button data-s="rehber">Rehber</button><button data-s="galeri">Galerim</button><button data-s="defter">Defter</button></div><a id="hosm" hidden href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><p id="ht" role="status"></p><aside id="hp"></aside>`;
@@ -150,8 +150,9 @@ export function harita(el,{basla,sayfa}){
  birlesti=()=>{if(acik&&s.duzey==2)git(2,s.yakin?s.mera:undefined)};
  el.querySelectorAll("#hy button").forEach(b=>b.onclick=()=>git(+b.dataset.d));new ResizeObserver(()=>{if(acik){an++;g=hedefG();ciz()}}).observe(el);
  if(kayit.secim.mera)git(2,kayit.secim.mera);else git(2);g=hedefG();ciz();
+ let hz9=0;const hazirla=m=>{clearTimeout(hz9);hz9=setTimeout(()=>{if(acik&&!bekle&&hazir)onHazir?.({mera:m,mevsim:MERA[m].kis?3:s.mevsim,ruz:gunRuzgar(),saat:s.saat,stil:kayit.secim?.mera==m?kayit.secim.stil:undefined})},900)};
  // ana menü haritanın üstünde durur; "Haritada gör" deyince kalkar
- const KP9={canta:1,rehber:1,profil:1,ayar:1,tezgah:1},MNU=menu(el,{s,MERA,MEVSIM,TUR,kayit,KILIT,mk,kos,acikMi,turler,gunRuzgar,karsiHiz,dugme,kapa:()=>sayfa(null),sayfa:k=>{if(!hazir&&KP9[k]&&k!="ayar"){soz("Bir saniye, oyun hazırlanıyor.");return false}sayfa(k,{mn:1});return true},basla:i=>{git(2,i);pn.querySelector(".git")?.click()},haritaya:i=>{MNU.goster(false);git(2,i)}});
+ const KP9={canta:1,rehber:1,profil:1,ayar:1,tezgah:1},MNU=menu(el,{hazirla,s,MERA,MEVSIM,TUR,kayit,KILIT,mk,kos,acikMi,turler,gunRuzgar,karsiHiz,dugme,kapa:()=>sayfa(null),sayfa:k=>{if(!hazir&&KP9[k]&&k!="ayar"){soz("Bir saniye, oyun hazırlanıyor.");return false}sayfa(k,{mn:1});return true},basla:i=>{git(2,i);pn.querySelector(".git")?.click()},haritaya:i=>{MNU.goster(false);git(2,i)}});
  {const b=document.createElement("button");b.id="hgr";b.textContent="‹ Menü";b.onclick=()=>MNU.goster(true,1);q("#ha").replaceWith(b)}MNU.goster(true);
  return{MNU,devam(){if(!kayit.secim?.mera||!acikMi(kayit.secim.mera))return;Object.assign(s,kayit.secim,{yakin:true,duzey:2});bekle=true;dugme();cik()},gizle(){acik=false;el.hidden=true},get acik(){return acik},get bekler(){return bekle},tazele(){MNU.tazele();if(acik&&s.duzey==2)panel()},soz,ilerle:o=>{if(bekle)dugme(o)},hazir(){hazir=true;if(bekle&&!okur)cik()},ac(){acik=true;el.hidden=false;git(2,s.mera);MNU.goster(true);const m=s.mera,k=mk(m).ok;if(kayit.hikaye[m]!=2&&SAYFA[m]&&(k.ana||MERA[m].hedef.every(h=>k[h.id]))){kayit.hikaye[m]=2;yaz();sayfaAc(el.parentNode,m,"sonra","Menüye dön")}},git(d,m){MNU.goster(false);git(d,m)}}
 }
