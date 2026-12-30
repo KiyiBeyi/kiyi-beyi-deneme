@@ -72,7 +72,7 @@ export const model=b=>b.tur=="lufer"&&b.boy<25?"cinekop":b.tur,modeller=t=>t=="l
 export const gram=(tur,boy)=>Math.round(TUR[tur].gr[0]*Math.pow(boy,TUR[tur].gr[1]));
 let av9={};   // bu avda kovaya giren yasal balık
 /** Biten görevleri işaretler, ödülünü verir, meranın bütün görevleri bittiyse sıradakini açar. Balıksız da çağrılır (dükkândan alınca). */
-export function bitenler(m,b={}){const y=[];for(const i of m?[m]:kayit.acik){const M=MERA[i],k=mk(i);if(!M.hedef)continue;for(const h of M.hedef)if(!k.ok[h.id]&&h.ol(k,b)){k.ok[h.id]=1;const o=h.odul??ODUL;kayit.para+=o;kayit.kazanc+=o;y.push("Görev tamam: "+h.ad);if(o)y.push(o+" para kazandın")}
+export function bitenler(m,b={}){const y=[];for(const i of m?[m]:kayit.acik){const M=MERA[i],k=mk(i);if(!M.hedef)continue;for(const h of M.hedef)if(!k.ok[h.id]&&h.ol(k,b)){k.ok[h.id]=1;const o=h.odul??ODUL;kayit.para+=o;kayit.kazanc+=o;y.push("Görev tamam: "+h.ad);if(o)y.push("₺"+o+" kazandın")}
   if(M.acar&&!kayit.acik.includes(M.acar)&&M.hedef.every(h=>k.ok[h.id])){kayit.acik.push(M.acar);y.push(MERA[M.acar].ad+(MERA[M.acar].hazir?" açıldı":" sırada, hazırlanıyor"))}}return y}
 /** b: {tur,boy,ruz,kovada}. Yeni biten hedefleri ve açılan merayı döndürür. */
 export function isle(m,b){const k=mk(m),y=[];if(b.boy>(kayit.rekor[b.tur]||0))kayit.rekor[b.tur]=b.boy;k.tur[b.tur]=1;(k.ad||={})[adi(b.tur,b.boy)]=1;if(!b.kovada){const a9=adi(b.tur,b.boy),t9=kayit.tut[a9]||={n:0,gr:0,boy:0};t9.n++;t9.gr+=gram(b.tur,b.boy);t9.boy=Math.max(t9.boy,b.boy);kayit.gunluk.push({t:b.tur,b:b.boy,m,z:Date.now()});if(kayit.gunluk.length>200)kayit.gunluk.splice(0,kayit.gunluk.length-200);k.adet=(k.adet||0)+1;if(b.yemli&&b.vk==2)k.gece=(k.gece||0)+1;if(b.ruz=="poyraz")k.poy=(k.poy||0)+1}

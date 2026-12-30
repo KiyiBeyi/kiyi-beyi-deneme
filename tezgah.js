@@ -1,7 +1,7 @@
 // Tezgâh: Karaköy'deki balık ekmek arabasının arkasında bir akşam. Köz yellenir, balık ızgaraya konur, bir kez çevrilir, pişince ekmeğe girer; müşteri siparişine göre pişmiş ya da çiğ alır.
 // Gerçekten alınan kurallar: köz ne sönük ne harlı olmalı; balık bir kez çevrilir, sürekli çevrilen dağılır.
 import {kayit,yaz,TUR,model} from './harita.js';
-import {para,bin,buzSil} from './ekonomi.js';
+import {para,tl,buzSil} from './ekonomi.js';
 const SURE=165,YUVA4=[.10,.34,.58,.82],YUVA6=[.115,.265,.415,.565,.715,.865],IYI=[.86,1.34],YANIK=1.75,ka=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let YUVA=YUVA4;/* büyük ızgarada altı balık yan yana */
 const YER=[-.80,.12,1.04],RENK=[[0,1,1,1],[.5,1,.92,.78],[1,.88,.60,.32],[1.35,.46,.27,.13],[1.8,.055,.045,.04]],SOZ={iyi:["Eline sağlık!","İşte bu, olta balığı belli.","Tam kıvamında."],orta:["Fena değil.","Biraz daha dursaymış.","Eh, idare eder."],git:["Geç oldu, eyvallah.","Çok sürdü, başka zaman."],yanlis:["Ben bunu istemedim ki."]};
@@ -38,7 +38,7 @@ export function tezgahKur(c){const{T,V,R,K,sc,kok,KRD,kisi,yuru,kopya,vurus,fis,
  const cikar=i=>{const q=S.iz[i];G.remove(q.g);for(const[m]of q.M)m.dispose();S.iz[i]=null},diz=()=>S.hazir.forEach((h,i)=>{h.g.position.set(-.20,1.155,-.15+i*.165);h.g.rotation.y=.10*(i-1)});
  function ver(k){if(k.d!="bekle"&&k.d!="gel")return;if(k.d=="gel"&&!k.yakin)return;const o=k.o;let kz=0,n=1;if(o.cig){const b=S.buz[o.ad];if(!b||b.p<o.p){yazi(o.ad+" kalmadı");return}const d=b.d/b.p*o.p;b.p-=o.p;b.d-=d;kz=d*1.2;buzCiz();S.cig++;vurus(420,.05,.05,"sine")}
   else{const j=S.hazir.findIndex(h=>!o.ad||h.ad==o.ad);if(j<0){yazi(S.hazir.length?sec(SOZ.yanlis):"Önce balığı pişir");return}const h=S.hazir.splice(j,1)[0];G.remove(h.g);diz();n=h.n;kz=(h.d*1.7+20)*n;S.pis++}
-  const hiz=k.sb/k.sb0;if(hiz>.5)kz*=1.12;kz=Math.max(5,Math.round(kz/5)*5);S.kaz+=kz;S.mus++;S.puan+=n*(hiz>.25?1:.8);topla();const e=document.createElement("span");e.className="ka9";e.innerHTML="+"+bin(kz);k.e.after(e);e.style.cssText=k.e.style.cssText;setTimeout(()=>e.remove(),1100);vurus(880,.09,.06,"sine");setTimeout(()=>vurus(1320,.12,.05,"sine"),80);titre([20,30,20]);git(k,sec(n>.85?SOZ.iyi:SOZ.orta))}
+  const hiz=k.sb/k.sb0;if(hiz>.5)kz*=1.12;kz=Math.max(5,Math.round(kz/5)*5);S.kaz+=kz;S.mus++;S.puan+=n*(hiz>.25?1:.8);topla();const e=document.createElement("span");e.className="ka9";e.textContent="+"+tl(kz);k.e.after(e);e.style.cssText=k.e.style.cssText;setTimeout(()=>e.remove(),1100);vurus(880,.09,.06,"sine");setTimeout(()=>vurus(1320,.12,.05,"sine"),80);titre([20,30,20]);git(k,sec(n>.85?SOZ.iyi:SOZ.orta))}
  function sesAc(){const{ac,gur}=c.ses();if(!ac||!gur||ses9)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();o.buffer=gur;o.loop=true;f.type="bandpass";f.frequency.value=5400;f.Q.value=.5;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);o.start();ses9={o,g,ac}}
  const api={get acik(){return!!S},get S(){return S},KS,dokun,koy,ver,yelle(){if(!S)return;S.isi=Math.min(1.7,S.isi+.13);S.yel=1;fis(700,300,.22,.12)},
   basla(bitti){YUVA=kayit.tz.izgara?YUVA6:YUVA4;S={buz:kayit.buz,iz:YUVA.map(()=>null),hazir:[],isi:.62,t:0,kaz:0,mus:0,giden:0,yanan:0,cig:0,pis:0,puan:0,kona:0,sir:2.2,yz:0,yel:0,bitti,son:0,ip:0};KRD.tezgahta(true,!!kayit.tz.tente);KZ.visible=true;el=document.createElement("div");el.id="tzg";
