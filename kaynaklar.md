@@ -84,6 +84,7 @@ Galataport cephesi ve üç cruise gemisi (`gport_*, gemi1..3_*.webp`) kullanıc�
 
 - `g_*.webp`: Microsoft Rocketbox "Delivery_Male_01" kumaş dokusundan (MIT) `giysi.py` ile üretildi; şapka çizimdir.
 - `ben.mp3`: balıkçının kendi kendine konuşması ve komşunun lafları, vidIQ seslendirme (yapay ses).
+- `yan.mp3`: yandaki ikinci balıkçının 19 lafı ve yanına gelen çocuk, adam ve kadının sözleri, VoxCPM2 (Apache-2.0) ile tariften üretilmiş yapay ses.
 - `laf.mp3`: sohbetin kalan 38 cümlesi, vidIQ seslendirme (yapay ses), yankısı temizlendi.
 
 ## Karaköy kordonu (`karakoy.py`, `kordon.js`)
@@ -154,3 +155,11 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 ## Karaköy gecesi
 - `kgece.webp`: kullanıcının 28 Aralık 2026'da kendi çektiği üç gece panoramasından (`blender/karakoy_gece.py`). Asıl fotoğraflar depoda yok. Marka tabelaları silinip uydurma adlar yazıldı, polis araçları ve yakındaki insanlar çıkarıldı. İskelenin yeri ve yönü, lambalar, banklar ve sarı şerit de bu fotoğraflardan.
 - Sabah ve akşam cephesi hâlâ eski fotoğraflardan; aynı yerin gündüz panoraması gelince değişecek.
+
+## Hobi odası (`oda_*`)
+- Eşya modelleri ve duvar, zemin dokuları: Poly Haven, CC0. mid_century_lounge_chair, sofa_02, WoodenTable_01, WoodenTable_03, wooden_table_02, metal_office_desk, painted_wooden_table, round_wooden_table_01, modern_coffee_table_01, industrial_coffee_table, folding_wooden_stool, wooden_stool_01, wooden_crate_02, wine_barrel_01, barrel_stove, boombox, Lantern_01, tea_set_01, metal_toolbox, potted_plant_04, lifebuoy, wall_clock, hanging_picture_frame_03, hanging_industrial_lamp, fishermans_hat; dokular blue_painted_planks, dark_wooden_planks, painted_plaster_wall, old_wood_floor, herringbone_parquet. Küçültüldü (glTF Transform, meshopt).
+- Balık, kedi, kova, bere, olta ve makine: oyunun kendi modellerinin hafif kopyası. Pencere manzarası: `pano_0-2.jpg` kesiti. Çerçevedeki resim: oyundan kare. Çıkartmalar kodla çizilir; Fujin logosu markanın kendisinden.
+- `oda_isik_ac.mp3`, `oda_isik_kapa.mp3`: Freesound 423512, "Light Switch Click On and Off", SomeoneCool15, CC0; kesildi.
+- `vapur.mp3` (motor döngüsü ve iz dalgası): BigSoundBank 0696 "Boat - Lower deck in rearward" ve 1445 "Small waves, rocks and beach", Joseph SARDIN, CC0, https://bigsoundbank.com
+- `yol.mp3` (tramvay içi, kalkış ve kapı uyarısı, vapur güvertesi): BigSoundBank 3525, 3540, 3343 ve 0694, Joseph SARDIN, CC0. Durak anonsu VoxCPM2 (Apache-2.0) ile üretildi, gerçek bir kişinin sesi değildir.
+- `abla.mp3`: kadın karaktere seslenen on beş laf ve kadın karakterin kendi 26 lafı, VoxCPM2 (Apache-2.0) ile oyundaki yapay seslere benzetilerek üretildi (`ses/abla.py`), gerçek kişi sesi değildir.

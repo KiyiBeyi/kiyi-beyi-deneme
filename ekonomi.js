@@ -3,7 +3,7 @@ import {kayit,yaz,adi,gram,bitenler,sahip} from './harita.js';
 import {URUN} from './takim.js';
 import {hazirMi,goster,yukle} from './reklam.js';
 // kilo başına; lüfer ailesi ve palamut boyuna göre ayrı
-const KG={"Defneyaprağı":0,"Çinekop":500,"Sarıkanat":700,"Lüfer":1000,"Kofana":1200,"Çingene palamutu":300,"Palamut":350,"Torik":450,"İspendek":500,"Levrek":750,"İstavrit":300,"Mezgit":450,"Sardalya":250,"İzmarit":160,"Ada izmariti":180,"Kefal":200};
+const KG={"Defneyaprağı":0,"Çinekop":400,"Sarıkanat":550,"Lüfer":800,"Kofana":900,"Çingene palamutu":180,"Palamut":200,"Torik":260,"İspendek":300,"Levrek":500,"İstavrit":150,"Mezgit":280,"Sardalya":150,"İzmarit":110,"Ada izmariti":120,"Kefal":120};
 export const fiyat=b=>Math.max(5,Math.round(gram(b.tur,b.boy)/1000*(KG[adi(b.tur,b.boy)]??200)/5)*5);
 export const bin=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,document.documentElement.lang=="en"?",":".");
 /** oyun parası: Türkçede ₺1.000, İngilizcede $1,000; rakam aynıdır, kur çevrilmez */
@@ -11,8 +11,8 @@ export const imge=()=>document.documentElement.lang=="en"?"$":"₺",tl=n=>imge()
 export const para=n=>`<span class="pr" data-pr="${Math.round(n)}" translate="no">${tl(n)}</span>`;
 /* dil değişince ekrandaki paralar da değişir */addEventListener("dil",()=>{for(const e of document.querySelectorAll("[data-pr]"))e.textContent=tl(+e.dataset.pr)});
 // dükkân: burada yazmayan ürün baştan oyuncunundur
-const FIY={"f-zbass":950,"j-zebra":420,"j-pembe":350,"s-beyaz":160,"s-yesil":240,"ka-pembe":260,"c-beyaz":120,"c-sim":150,"c-karides":150,"c-turuncu":220,"y-3":140,"y-23":260,"y-22":220,"y-4":180,"ky-midye":60,"ky-hamsi":90,"ky-fileto":90,"ky-kurt":120,
- "k-uzun":3600,"k-lrf":2400,"k-t39":2600,"k-t42":4200,"r-hizli":3800,"r-5000":4500,"r-6000":6500,"i-018":700,"g-kirmizi":600,"g-tisort":400,"g-keten":650,"g-mavi":600,"g-kazak":900};
+const FIY={"f-zbass":320,"j-zebra":190,"j-pembe":160,"s-beyaz":80,"s-yesil":110,"ka-pembe":140,"c-beyaz":60,"c-sim":70,"c-karides":70,"c-turuncu":90,"y-3":60,"y-23":110,"y-22":100,"y-4":80,"ky-midye":40,"ky-hamsi":50,"ky-fileto":50,"ky-kurt":70,
+ "k-uzun":3600,"k-lrf":2400,"k-t39":2600,"k-t42":4200,"m-harbor":1200,"m-rover":1600,"m-ranger":2200,"m-mariner":2700,"m-nomad":3300,"m-workhorse":4000,"m-pixel":1500,"m-sprite":1700,"m-neon":2000,"m-mist":2100,"m-ghost":2400,"m-finesse":2900,"m-candy":3500,"m-aurora":2500,"m-blaze":2900,"m-tidal":3200,"m-venom":3600,"m-reef":4100,"m-shadow":4500,"m-vortex":5000,"m-dune":4500,"m-horizon":5000,"m-sandstorm":5600,"m-breakwater":6300,"m-longshot":6800,"m-tempest":7400,"m-atlas":8000,"m-abyss":5000,"m-kraken":5800,"m-titan":7200,"m-riptide":8000,"m-leviathan":9000,"m-deepforce":10500,"m-magma":12000,"i-018":700,"g-kirmizi":600,"g-tisort":400,"g-keten":650,"g-mavi":600,"g-kazak":900};
 export const ucret=u=>FIY[u.id]||0;
 export const benim=u=>!ucret(u)||sahip(u.id);
 /** Satın alır; biten görevlerin yazılarını döndürür. Para yetmezse null. */

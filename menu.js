@@ -1,12 +1,13 @@
 // Ana menü, "Misina": soldan inen misinanın şamandırası seçili satırda durur, arkada seçili meranın kendi görüntüsü. İç sayfalar (#say) sağ yanda açılır.
 import {para} from './ekonomi.js';
 import {oyuncu} from './profil.js';
+import {siram,bitir} from './yaris.js';
 const VKT=[["Sabah",0],["Öğlen",3],["Akşam",1],["Gece",2]]; // harita.js'teki sıra
-const YOL=[["av","Ava çık"],["mera","Meralar"],["tezgah","Tezgâh"],["canta","Takım ve dükkân"],["rehber","Rehber"],["profil","Profilim"],["galeri","Galerim"],["defter","Defter"],["ayar","Ayarlar"]];
+const YOL=[["av","Ava çık"],["mera","Meralar"],["tezgah","Tezgâh"],["oda","Hobi odam"],["canta","Takım ve dükkân"],["rehber","Rehber"],["profil","Profilim"],["galeri","Galerim"],["ayar","Ayarlar"]];
 const ka=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 /** c: harita.js'in verdikleri. s: seçim, git: haritayı bir meraya götürür, basla: seçili merada avı başlatır, sayfa: iç sayfa açar */
 export function menu(el,c){const{MERA,MEVSIM,TUR,kayit}=c,m=document.createElement("div");m.id="mnu";let sec=0,bak=null;
- m.innerHTML=`<i class="arka"></i><i class="arka"></i><div class="ip"></div><svg class="sam" viewBox="0 0 26 60" aria-hidden="true"><path d="M13 0v14M13 46v12" stroke="#fff" stroke-width="1.6"/><path d="M13 12c7 6 10 11 10 17H3c0-6 3-11 10-17z" fill="#e2392b"/><path d="M3 29h20c0 6-3 11-10 17C6 40 3 35 3 29z" fill="#f7f3e9"/></svg><nav aria-label="Ana menü">${YOL.map(([k,a],i)=>`<button data-y="${k}">${a}</button>`).join("")}</nav><div class="ust"><span data-isim></span><span class="pa"></span></div><section></section>`;
+ m.innerHTML=`<i class="arka"></i><i class="arka"></i><div class="ip"></div><svg class="sam" viewBox="0 0 26 60" aria-hidden="true"><path d="M13 0v14M13 46v12" stroke="#fff" stroke-width="1.6"/><path d="M13 12c7 6 10 11 10 17H3c0-6 3-11 10-17z" fill="#e2392b"/><path d="M3 29h20c0 6-3 11-10 17C6 40 3 35 3 29z" fill="#f7f3e9"/></svg><nav aria-label="Ana menü">${YOL.map(([k,a],i)=>`<button data-y="${k}">${a}</button>`).join("")}</nav><div class="ust"><button class="yr9"></button><span data-isim></span><span class="pa"></span></div><section></section>`;
  el.append(m);const q=x=>m.querySelector(x),bol=q("section"),D=[...m.querySelectorAll("nav button")],mera=()=>c.acikMi(c.s.mera)?c.s.mera:"eminonu";
  // arka resim: iki katman birbirine geçer
  let kat=0,ark="";const arka=i=>{if(ark==i)return;ark=i;const k=[...m.querySelectorAll(".arka")];kat=1-kat;k[kat].style.backgroundImage=`url(menu_${i}.webp)`;k[kat].classList.add("g");k[1-kat].classList.remove("g")};
@@ -17,7 +18,8 @@ export function menu(el,c){const{MERA,MEVSIM,TUR,kayit}=c,m=document.createEleme
  function meralar(){const L=Object.keys(MERA).filter(i=>MERA[i].hazir);bak=L.includes(bak)?bak:mera();bol.className="mrl";bol.innerHTML=L.map(i=>{const a=c.acikMi(i),o=i==bak,M=MERA[i];return`<div class="m${o?" a":""}${a?"":" kl"}" data-i="${i}" style="background-image:url(menu_${i}.webp)" ${o?"":'role="button" tabindex="0"'}><b>${M.ad}</b><span>${a?Object.keys(c.mk(i).ok).length+"/"+M.hedef.length+" görev":c.KILIT+`<span>${c.kos(i)}</span>`}</span>${o&&a?'<button class="bsl">Buradan avlan</button>':""}</div>`}).join("")+'<button class="hrt">Haritada gör</button>';
   bol.querySelectorAll(".m").forEach(d=>{const i=d.dataset.i,f=()=>{if(i==bak)return;bak=i;arka(i);meralar();if(c.acikMi(i))c.hazirla(i)};d.onclick=f;d.onkeydown=e=>{if(e.key=="Enter")f()}});const b=bol.querySelector(".m .bsl");if(b)b.onclick=e=>{e.stopPropagation();c.s.mera=bak;git(0)};q(".hrt").onclick=()=>c.haritaya(bak)}
  function git(i){const k=YOL[i][0];if(sec!=i||!q(".s"))c.kapa();sec=i;D.forEach((b,n)=>{b.classList.toggle("s",n==i);b.setAttribute("aria-current",n==i)});m.style.setProperty("--n",i);m.classList.toggle("ic",i>1);bol.innerHTML="";bol.className="";if(k!="mera")arka(mera());if(k=="av")av();else if(k=="mera")meralar();else if(!c.sayfa(k)){git(0);return}else if(k=="tezgah")c.hazirla("tezgah");cuz()}
- const cuz=()=>{q("[data-isim]").textContent=oyuncu();q(".pa").innerHTML=para(kayit.para)};
+ let od9=null;q(".yr9").onclick=()=>{od9=null;git(YOL.findIndex(y=>y[0]=="profil"));setTimeout(()=>el.querySelector(".yrs")?.scrollIntoView({block:"start"})||document.querySelector(".yrs")?.scrollIntoView({block:"start"}),60)};
+ const cuz=()=>{od9=bitir()||od9;const s9=siram();q(".yr9").textContent=od9?`Geçen hafta ${od9.s}. oldun, ödülün verildi`:s9?`Haftanın trofesi: ${s9}. sıradasın`:"Haftanın trofesi";q("[data-isim]").textContent=oyuncu();q(".pa").innerHTML=para(kayit.para)};
  D.forEach((b,i)=>b.onclick=()=>git(i));git(0);
  return{m,git,cuz,get sec(){return sec},get ad(){return YOL[sec]?.[0]},tazele(){if(!m.hidden){cuz();if(sec==0)av();else if(sec==1)meralar()}},goster(v,i=0){if(!v)c.kapa();m.hidden=!v;el.classList.toggle("mn",v);if(v)git(i)},geri(){if(sec){git(0);return true}return false}}}
 const st=document.createElement("style");st.textContent=`#mnu{--u:min(1cqh,.5cqw);position:absolute;inset:0;z-index:2;container-type:size;overflow:hidden;color:#f7f3e9;background:#0a2330;font-family:"Barlow Condensed",sans-serif}

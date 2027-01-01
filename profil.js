@@ -3,6 +3,7 @@ import {kayit,yaz,MERA,TUR,adi} from './harita.js';
 import {URUN} from './takim.js';
 import {para,ucret,benim} from './ekonomi.js';
 import {tarih} from './galeri.js';
+import {tablo} from './yaris.js';
 import {dukkanAd} from './dukkan.js';
 const ka=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),vir=x=>String(x).replace(".",","),kilo=g=>g<1000?Math.round(g)+" gram":vir((g/1000).toFixed(1))+" kilo";
 const temiz=s=>s.replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim().slice(0,18);
@@ -16,7 +17,8 @@ export function adSor(kok,bitti=()=>{},degis=false){const d=document.createEleme
 export function profil(el,kok){const T=Object.entries(kayit.tut).sort((a,b)=>b[1].n-a[1].n),n=T.reduce((s,t)=>s+t[1].n,0),g=T.reduce((s,t)=>s+t[1].gr,0),M=Object.entries(MERA).filter(([i,m])=>m.hazir),U=URUN.filter(u=>ucret(u)&&benim(u)&&u.bol!="kiyafet"),R=Object.entries(kayit.rekor).filter(r=>TUR[r[0]]).sort((a,b)=>b[1]-a[1])[0];
  const ku=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
  el.innerHTML=`<div class="prf"><header><h3 data-ad>${oyuncu()?ka(oyuncu()):"Adını yazmadın"}</h3><button class="ad">${oyuncu()?"Adını değiştir":"Adını yaz"}</button><button class="kr7">Karakterini değiştir</button></header>
- <dl>${ku("Cüzdan",para(kayit.para))+ku("Toplam kazanç",para(kayit.kazanc))+ku("Tuttuğun balık",n)+ku("Toplam ağırlık",kilo(g))+ku("Çıktığın av",kayit.avlar)+ku("En uzun balığın",R?`<span>${ka(adi(R[0],R[1]))}</span>, <span>${vir(R[1])} cm</span>`:"-")}</dl>
+ <dl>${ku("Cüzdan",para(kayit.para))+ku("Toplam kazanç",para(kayit.kazanc))+ku("Tuttuğun balık",n)+ku("Toplam ağırlık",kilo(g))+ku("Çıktığın av",kayit.avlar)+(kayit.cop?.n?ku("Denizden çıkardığın çöp",kayit.cop.n):"")+ku("En uzun balığın",R?`<span>${ka(adi(R[0],R[1]))}</span>, <span>${vir(R[1])} cm</span>`:"-")}</dl>
+ ${tablo()}
  <h4>Meralar</h4><ul class="mr">${M.map(([i,m])=>{const o=kayit.acik.includes(i),k=kayit.mera[i]?.ok||{};return`<li class="${o?"":"kl"}"><b>${m.ad}</b><span>${o?m.hedef.filter(h=>k[h.id]).length+"/"+m.hedef.length+" görev":"Kilitli"}</span></li>`}).join("")}</ul>
  <h4>Balıkların</h4>${T.length?`<ul class="bl">${T.map(([a,t])=>`<li><b>${ka(a)}</b><span>${t.n} tane</span><span>${kilo(t.gr)}</span><span>En irisi ${vir(t.boy)} cm</span></li>`).join("")}</ul>`:'<p class="yk">Henüz balık tutmadın. İlk balığın buraya yazılacak.</p>'}
  ${kayit.gunluk.length?`<h4>Son tuttukların</h4><ul class="gn">${kayit.gunluk.slice(-30).reverse().map(b=>`<li><b>${ka(adi(b.t,b.b))}</b><span>${vir(b.b)} cm</span><span>${MERA[b.m]?.ad||""}</span><span>${ka(tarih(b.z))}</span></li>`).join("")}</ul>`:""}
