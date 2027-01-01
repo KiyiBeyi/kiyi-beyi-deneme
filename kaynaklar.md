@@ -162,3 +162,4 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 - `ses_*.mp3`, `dost.mp3`, `sohbet_*.mp3`, `yol.mp3` içindeki durak anonsu: ElevenLabs eleven_v4, kullanıcının Starter paketiyle üretildi (ticari kullanım hakkı pakette), ses kütüphanesindeki sesler. `ses_sok.mp3` içindeki sandviççi ve sucu "abla" lafları VoxCPM2.
 
 - `deneme-3b/urun_k-*.webp`: 35 Shore Fisher kamışı, görselleri ve değerleri kullanıcı yaptı ve gönderdi (02.01.2027). Oyun için tasarlanmış ürünlerdir.
+- `deneme-3b/urun_sf-*.webp`, `doku_sf-*.webp`, `kuy_sf-*.webp`: 21 Shore Fisher suni yemi, görselleri ve değerleri kullanıcı yaptı ve gönderdi (02.01.2027). Oyun için tasarlanmış ürünlerdir.
