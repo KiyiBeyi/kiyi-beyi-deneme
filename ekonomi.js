@@ -1,6 +1,6 @@
 // Oyun parası: tutulan balık av bitince Karaköy balıkçı pazarındaki balıkçılara olta balığı diye verilir, parayla dükkândan takım alınır. Fiyatlar oyun içindir, gerçek ürün fiyatı değildir; ₺ kullanıcının isteğiyle yazar, ürün penceresinde not vardır.
 import {kayit,yaz,adi,gram,bitenler,sahip} from './harita.js';
-import {URUN} from './takim.js';
+import {URUN,agirMi} from './takim.js';
 import {hazirMi,goster,yukle} from './reklam.js';
 // kilo başına; lüfer ailesi ve palamut boyuna göre ayrı
 const KG={"Defneyaprağı":0,"Çinekop":400,"Sarıkanat":550,"Lüfer":800,"Kofana":900,"Çingene palamutu":180,"Palamut":200,"Torik":260,"İspendek":300,"Levrek":500,"İstavrit":150,"Mezgit":280,"Sardalya":150,"İzmarit":110,"Ada izmariti":120,"Kefal":120};
@@ -16,7 +16,7 @@ const FIY={"sf-bosphorus90f":180,"sf-current100sp":220,"sf-drift110ss":240,"sf-a
 export const ucret=u=>FIY[u.id]||0;
 export const benim=u=>!ucret(u)||sahip(u.id);
 /** Satın alır; biten görevlerin yazılarını döndürür. Para yetmezse null. */
-export function satinAl(u,yer){const f=ucret(u);if(benim(u))return[];if(kayit.para<f)return null;kayit.para-=f;kayit.esya.push(u.id);if(yer)kayit.alis[u.id]=yer;if(u.bol=="kamis"&&u.tur=="lrf"&&!sahip("s-beyaz"))kayit.esya.push("s-beyaz");
+export function satinAl(u,yer){const f=ucret(u);if(benim(u))return[];if(kayit.para<f)return null;kayit.para-=f;kayit.esya.push(u.id);if(yer)kayit.alis[u.id]=yer;if(u.bol=="kamis"&&u.tur=="lrf"){const h=agirMi(URUN.find(q=>q.id=="s-beyaz"),u)?"sf-ajipin43":"s-beyaz";if(!sahip(h))kayit.esya.push(h)}
  // takılı görünen ürün oyuncunun değilse yenisi takılır
  const t=URUN.find(q=>q.id==kayit.takim[u.bol]);if(u.bol!="kiyafet"&&(!t||!benim(t)))kayit.takim[u.bol]=u.id;
  const y=bitenler();yaz();return y}
@@ -35,4 +35,4 @@ export function tezgah(el,L,bitti){const G=new Map();for(const b of L){const a=a
  rk.onclick=async()=>{const B=[...el.querySelectorAll("button")];B.forEach(b=>b.disabled=true);const o=await goster();if(!rk.isConnected)return;if(o){removeEventListener("reklam",gor);kayit.para+=top*2;kayit.kazanc=(kayit.kazanc||0)+top*2;kayit.kova=[];yaz();bitti(top*2);return}B.forEach(b=>b.disabled=false);rk.hidden=true;el.querySelector("[data-kim]").closest(".sz").textContent="Reklam bitmedi, ödül verilmedi. Balığını yine satabilirsin."}}
 const st=document.createElement("style");st.textContent=`.pr{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}.op{font-size:.82em;font-weight:500;opacity:.85}.gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tzg{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}.tzg ul{list-style:none;margin:0;padding:0}.tzg .sz{font-size:20px;color:#ffd08a;margin-bottom:6px}.tzg q{quotes:none}.tzg li{display:grid;grid-template-columns:1fr auto 5.2em;gap:14px;align-items:baseline;padding:10px 2px;border-bottom:1px solid #ffffff2b;font-size:19px}.tzg li b{font-size:23px}.tzg li .pr{justify-self:end}.tzg>div{position:sticky;top:0;display:grid;gap:4px}.tzg p{margin:0;font-size:18px;color:#b9c6cb}.tzg>div>.pr{font-size:40px;line-height:1.05}.tzg .cz~.pr{font-size:24px;margin-bottom:8px}.tzg button{height:52px;font-size:20px}.tzg .rk{display:flex;gap:9px;align-items:center;justify-content:center;border-color:#ffb648;color:#ffd08a}.tzg .rk[hidden]{display:none}.tzg button:disabled{opacity:.5}.tzg .st{background:#ffb648;border-color:#ffb648;color:#0b1c26;font-weight:700}
-#cuz{margin-left:auto;margin-right:18px;font-size:23px}#hp .cz{font-size:21px;color:#fff}#ha button{padding:0 9px;font-size:16px}#upen .bld{color:#1c6b3c;font-weight:600}#upen .tk.al{background:#ffb648;border-color:#ffb648;color:#0b1c26;display:flex;gap:8px;align-items:center;justify-content:center}#upen .tk:disabled{background:#d8d2c4;border-color:#d8d2c4;color:#4c5f67}#hp .hed .od{white-space:nowrap}`;document.head.append(st);
+#cuz{margin-left:auto;margin-right:18px;font-size:23px}#hp .cz{font-size:21px;color:#fff}#ha button{padding:0 9px;font-size:16px}#upen .agr9{color:#a33208;font-weight:600}#upen .bld{color:#1c6b3c;font-weight:600}#upen .tk.al{background:#ffb648;border-color:#ffb648;color:#0b1c26;display:flex;gap:8px;align-items:center;justify-content:center}#upen .tk:disabled{background:#d8d2c4;border-color:#d8d2c4;color:#4c5f67}#hp .hed .od{white-space:nowrap}`;document.head.append(st);
