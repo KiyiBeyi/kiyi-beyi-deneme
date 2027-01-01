@@ -160,3 +160,5 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 - `kar_kadin1.glb`, `kar_kadin2.glb` kıyafetleri: Microsoft Rocketbox Female_Adult_12, Sports_Female_02 ve Security_Female_01 (MIT), renkleri değişti, yazıları silindi (`blender/kadin_giysi.py`).
 - `yuru_el.glb`: karakterlerin kendi Rocketbox modellerinin elleri (MIT), `blender/yuru_el.py` ile pozlandı.
 - `ses_*.mp3`, `dost.mp3`, `sohbet_*.mp3`, `yol.mp3` içindeki durak anonsu: ElevenLabs eleven_v4, kullanıcının Starter paketiyle üretildi (ticari kullanım hakkı pakette), ses kütüphanesindeki sesler. `ses_sok.mp3` içindeki sandviççi ve sucu "abla" lafları VoxCPM2.
+
+- `deneme-3b/urun_k-*.webp`: 35 Shore Fisher kamışı, görselleri ve değerleri kullanıcı yaptı ve gönderdi (02.01.2027). Oyun için tasarlanmış ürünlerdir.
