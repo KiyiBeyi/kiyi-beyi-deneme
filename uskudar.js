@@ -9,6 +9,7 @@ export const KOSE=8.2,GERI=4.6,SOL=-62,SAG=27;
 /** oyuncunun kıyı boyundaki yerine göre korkuluğun geriye kaçışı */
 export const geri=x=>{const t=Math.min(1,Math.max(0,(x-(KOSE-.2))/2.2));return GERI*t*t*(3-2*t)};
 const ENG9=[[-12.2,7.8,1.1,.45],[-32.7,7.8,1.1,.45]];   // yayaların dolaştığı engeller
+import {kacin} from './kacin.js';
 export function uskudar(c){const{T,V,R,K,sc,mt,doku,tek,kisi,yuru,cam,KOL,kopya,yerel}=c,G=new T.Group();G.visible=false;sc.add(G);
  const M=(g,m,p,r)=>{const q=new T.Mesh(g,m);p&&q.position.set(...p);r&&q.rotation.set(...r);return q},kutu=(w,h,d,x,y,z,m,g=G)=>{const q=M(new T.BoxGeometry(w,h,d),m,[x,y,z]);g.add(q);return q},tk=(u,x,y,renk=1)=>{const t=new T.TextureLoader().load(u);t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.repeat.set(x,y);t.anisotropy=8;if(renk)t.colorSpace=T.SRGBColorSpace;return t};
  // ---- zemin: ıslak parke; altında babaların yansıması, en altta koyu taban
@@ -102,7 +103,8 @@ export function uskudar(c){const{T,V,R,K,sc,mt,doku,tek,kisi,yuru,cam,KOL,kopya,
   bos(x){for(let i=0;i<60;i++)for(const s of[1,-1]){const u=x+s*i*.1;if(u>=SOL&&u<=SAG&&ENGEL.every(([a,b])=>u+.75<a||u-1.0>b)&&(u<KOSE-.6||u>KOSE+2.3))return u}return x},
   adim(dt,t,ac){G.visible=ac;aU.uTy.value=t;RL.visible=ac&&!!RL.dur;if(!ac)return;const gx=G.position.x,gz=G.position.z;L1.position.set(1.5,6.1,11.6);L2.position.set(-17,6.1,11.6);TAK.position.y=-1.25+Math.sin(t*.9)*.05;TAK.rotation.x=Math.sin(t*.7)*.014;VAP.position.y=-1.25+Math.sin(t*.35)*.03;
    cam.getWorldDirection(yon);yon.y=0;yon.normalize();const p=Math.cos(Math.min(1.45,Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect)+.12));
-   A.forEach((a,i)=>{const g=a.y.g;let h=0;if(a.t=="y")h=gezin(a,dt,-52,28,ENG9,A);
+   for(const a of A)if(/^[fb]$/.test(a.t)||a.kx!=null&&/^[sq]$/.test(a.t))a.sabit=1;kacin(A,'uskudar',dt,(c.ek?.()||[]).map(([x,z,w,d])=>[x-gx,z-gz,w,d]));
+  A.forEach((a,i)=>{const g=a.y.g;let h=0;if(a.t=="y")/* köşeden sonra rıhtım geri çekilir: öndeki şeritte yürüyen korkuluğa varmadan döner */h=gezin(a,dt,-52,(a.z0??a.z)<GERI+1.6?KOSE-1.6:28,ENG9,A);
     m4.makeTranslation(a.x,.012,a.z);gs.setMatrixAt(i,m4);q.set(a.x+gx-cam.position.x,0,a.z+gz-cam.position.z);const l=q.length(),v=l>1.1&&l<70&&(l<7||q.dot(yon)/l>p);g.visible=v;if(!v)return;const gl=l<14&&vk<2;for(const m of a.y.gol)m.castShadow=gl;g.position.set(a.x,0,a.z);g.rotation.y=a.yon+(h||a.t=="f"?0:Math.sin(t*.23+a.f)*.22);
     if(a.t=="f"){g.position.y=yuru(a.y,a.yu||0,a.yu?1:0);KK.adim(a,t,dt,KOL)}else if(h)g.position.y=yuru(a.y,a.a,a.t=="y"?h:1);else yuru.dur(a.y,Math.sin(t*.9+a.f)*.22,.45+.35*Math.sin(t*.5+a.f*3))});gs.instanceMatrix.needsUpdate=true}}}
 /** balığın kıyıdaki yeri: iki sürü kıyı boyunca gezer, iskele dibi hep canlıdır. 0,45 ile 1,7 arası çarpan */
