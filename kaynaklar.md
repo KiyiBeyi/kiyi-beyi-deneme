@@ -53,7 +53,6 @@ Köprünün batısındaki Haliç (`halic_*.webp`): Eminönü meydanı panoramas�
 | Martılar (`sokak.mp3`) | https://freesound.org/s/829207/ | bruno.auzet | CC0 |
 | Korna (`sokak.mp3`) | https://freesound.org/s/423990/ , https://freesound.org/s/871628/ | AmishRob, innov8_Music | CC0 |
 | Vapur düdüğü (`sokak.mp3`) | https://freesound.org/s/398415/ | bone666138 | CC0 |
-| Mısırcı ve baloncu (`sokak.mp3`) | vidIQ seslendirme | yapay ses | üretildi |
 
 ## Balıklar
 
@@ -76,16 +75,12 @@ Galataport cephesi ve üç cruise gemisi (`gport_*, gemi1..3_*.webp`) kullanıc�
 
 ## Galata Köprüsü'nün hayatı (`hayat.js`)
 
-- `kopru.mp3`: ciğerci, çaycı, komşu balıkçılar ve turistlerin konuşmaları vidIQ seslendirme ile üretildi (yapay ses).
 - Ciğerci tezgâhı kullanıcının verdiği fotoğrafa bakılarak modellendi; fotoğrafın kendisi oyunda kullanılmıyor. Camdaki fiyat örnektir (`sepet()` içinde).
 - Kız Kulesi'nin gece ışık gösterisi çizimdir (`bogaz.js`).
 
 ## Balıkçının kıyafetleri ve sesi
 
 - `g_*.webp`: Microsoft Rocketbox "Delivery_Male_01" kumaş dokusundan (MIT) `giysi.py` ile üretildi; şapka çizimdir.
-- `ben.mp3`: balıkçının kendi kendine konuşması ve komşunun lafları, vidIQ seslendirme (yapay ses).
-- `yan.mp3`: yandaki ikinci balıkçının 19 lafı ve yanına gelen çocuk, adam ve kadının sözleri, VoxCPM2 (Apache-2.0) ile tariften üretilmiş yapay ses.
-- `laf.mp3`: sohbetin kalan 38 cümlesi, vidIQ seslendirme (yapay ses), yankısı temizlendi.
 
 ## Karaköy kordonu (`karakoy.py`, `kordon.js`)
 
@@ -161,8 +156,7 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 - Balık, kedi, kova, bere, olta ve makine: oyunun kendi modellerinin hafif kopyası. Pencere manzarası: `pano_0-2.jpg` kesiti. Çerçevedeki resim: oyundan kare. Çıkartmalar kodla çizilir; Fujin logosu markanın kendisinden.
 - `oda_isik_ac.mp3`, `oda_isik_kapa.mp3`: Freesound 423512, "Light Switch Click On and Off", SomeoneCool15, CC0; kesildi.
 - `vapur.mp3` (motor döngüsü ve iz dalgası): BigSoundBank 0696 "Boat - Lower deck in rearward" ve 1445 "Small waves, rocks and beach", Joseph SARDIN, CC0, https://bigsoundbank.com
-- `yol.mp3` (tramvay içi, kalkış ve kapı uyarısı, vapur güvertesi): BigSoundBank 3525, 3540, 3343 ve 0694, Joseph SARDIN, CC0. Durak anonsu VoxCPM2 (Apache-2.0) ile üretildi, gerçek bir kişinin sesi değildir.
-- `abla.mp3`: kadın karaktere seslenen on beş laf ve kadın karakterin kendi 26 lafı, VoxCPM2 (Apache-2.0) ile oyundaki yapay seslere benzetilerek üretildi (`ses/abla.py`), gerçek kişi sesi değildir.
+- `yol.mp3` (tramvay içi, kalkış ve kapı uyarısı, vapur güvertesi): BigSoundBank 3525, 3540, 3343 ve 0694, Joseph SARDIN, CC0. Durak anonsu ElevenLabs (aşağıda).
 - `kar_kadin1.glb`, `kar_kadin2.glb` kıyafetleri: Microsoft Rocketbox Female_Adult_12, Sports_Female_02 ve Security_Female_01 (MIT), renkleri değişti, yazıları silindi (`blender/kadin_giysi.py`).
 - `yuru_el.glb`: karakterlerin kendi Rocketbox modellerinin elleri (MIT), `blender/yuru_el.py` ile pozlandı.
-- `sohbet_*.mp3`, `dost.mp3`: VoxCPM2 (Apache-2.0) ile tarif edilerek üretilen yapay sesler, gerçek kişi sesi değildir (`ses/sohbet.py`).
+- `ses_*.mp3`, `dost.mp3`, `sohbet_*.mp3`, `yol.mp3` içindeki durak anonsu: ElevenLabs eleven_v4, kullanıcının Starter paketiyle üretildi (ticari kullanım hakkı pakette), ses kütüphanesindeki sesler. `ses_sok.mp3` içindeki sandviççi ve sucu "abla" lafları VoxCPM2.
