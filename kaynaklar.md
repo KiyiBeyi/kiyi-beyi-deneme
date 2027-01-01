@@ -53,7 +53,7 @@ Köprünün batısındaki Haliç (`halic_*.webp`): Eminönü meydanı panoramas�
 | Martılar (`sokak.mp3`) | https://freesound.org/s/829207/ | bruno.auzet | CC0 |
 | Korna (`sokak.mp3`) | https://freesound.org/s/423990/ , https://freesound.org/s/871628/ | AmishRob, innov8_Music | CC0 |
 | Vapur düdüğü (`sokak.mp3`) | https://freesound.org/s/398415/ | bone666138 | CC0 |
-| Mısırcı, baloncu ve geçenlerin konuşmaları (`sokak.mp3`) | vidIQ seslendirme | yapay ses | üretildi |
+| Mısırcı ve baloncu (`sokak.mp3`) | vidIQ seslendirme | yapay ses | üretildi |
 
 ## Balıklar
 
@@ -163,3 +163,6 @@ Bütün yönler koordinattan hesaplandı. Kaynaklar Wikimedia Commons:
 - `vapur.mp3` (motor döngüsü ve iz dalgası): BigSoundBank 0696 "Boat - Lower deck in rearward" ve 1445 "Small waves, rocks and beach", Joseph SARDIN, CC0, https://bigsoundbank.com
 - `yol.mp3` (tramvay içi, kalkış ve kapı uyarısı, vapur güvertesi): BigSoundBank 3525, 3540, 3343 ve 0694, Joseph SARDIN, CC0. Durak anonsu VoxCPM2 (Apache-2.0) ile üretildi, gerçek bir kişinin sesi değildir.
 - `abla.mp3`: kadın karaktere seslenen on beş laf ve kadın karakterin kendi 26 lafı, VoxCPM2 (Apache-2.0) ile oyundaki yapay seslere benzetilerek üretildi (`ses/abla.py`), gerçek kişi sesi değildir.
+- `kar_kadin1.glb`, `kar_kadin2.glb` kıyafetleri: Microsoft Rocketbox Female_Adult_12, Sports_Female_02 ve Security_Female_01 (MIT), renkleri değişti, yazıları silindi (`blender/kadin_giysi.py`).
+- `yuru_el.glb`: karakterlerin kendi Rocketbox modellerinin elleri (MIT), `blender/yuru_el.py` ile pozlandı.
+- `sohbet_*.mp3`, `dost.mp3`: VoxCPM2 (Apache-2.0) ile tarif edilerek üretilen yapay sesler, gerçek kişi sesi değildir (`ses/sohbet.py`).
